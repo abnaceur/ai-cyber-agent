@@ -1,4 +1,20 @@
-# AEGIS NODE
+# Aegis Node
+
+A review desk for security teams working with approved configuration snapshots.
+
+<p align="center">
+  <img src="docs/portfolio/aegis.webp" width="552" alt="A padlock on a blue shield standing inside concentric light rings.">
+</p>
+
+A reviewer needs to explain which configuration was approved, what evidence supported a finding and who resolved it. The review record brings these decisions together.
+
+The product centers on defensive review of supplied configuration snapshots. A human operator retains responsibility for approval, remediation tracking and reporting.
+
+`TypeScript` · `Node.js` · `PostgreSQL` · `Docker`
+
+[Project records](#project-records) · [Assessment workflow](#assessment-workflow)
+
+## Project notes
 
 Self-hosted defensive security operations for supplied configuration snapshots. An operator registers assets, obtains revision-specific authorization, assigns a review agent, approves a mission, inspects evidence, tracks remediation and publishes a report. Local model interpretations and human finding reviews are recorded separately.
 
