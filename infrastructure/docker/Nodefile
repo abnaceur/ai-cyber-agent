@@ -1,0 +1,20 @@
+FROM node:24.16.0-bookworm-slim@sha256:2c87ef9bd3c6a3bd4b472b4bec2ce9d16354b0c574f736c476489d09f560a203
+ENV NEXT_TELEMETRY_DISABLED=1
+WORKDIR /srv
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY package*.json ./
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
+RUN npm ci --no-audit --no-fund
+COPY apps/api apps/api
+COPY apps/web apps/web
+COPY infrastructure/schema.prisma infrastructure/schema.prisma
+COPY infrastructure/migrations infrastructure/migrations
+COPY agents/templates agents/templates
+COPY laboratory/scenarios laboratory/scenarios
+COPY laboratory/intelligence laboratory/intelligence
+COPY laboratory/ai-assessment laboratory/ai-assessment
+COPY prisma.config.ts .
+RUN node_modules/.bin/prisma generate && npm run build:api && npm run build:web
+USER node
+ENV NODE_ENV=production

@@ -1,0 +1,95 @@
+{
+  "assembled_at": "2026-12-14T11:36:18.383634+00:00",
+  "scope": "Defensive release acceptance scenarios. Native worker and signed-in logout gates are tracked per feature.",
+  "status": "PASS",
+  "passed": 20,
+  "browser_tests": 34,
+  "failed_supporting_checks": [],
+  "scenarios": {
+    "AT-001": {
+      "status": "PASS",
+      "note": "Clean Compose database migrated and all readiness dependencies responded."
+    },
+    "AT-002": {
+      "status": "PASS",
+      "note": "Created administrator in browser, signed in, and rejected a second bootstrap."
+    },
+    "AT-003": {
+      "status": "PASS",
+      "note": "smollm2:135m produced schema-validated JSON in 2593 ms."
+    },
+    "AT-004": {
+      "status": "PASS",
+      "source": "codex-device.json",
+      "challenge": "codex.json",
+      "verified_at": "2026-12-13T14:45:34.083Z",
+      "note": "Official device challenge and cancellation on the disposable stack. An account holder completed device sign-in on the installed connector. Authenticated logout is a separate F-018 check."
+    },
+    "AT-005": {
+      "status": "PASS",
+      "note": "Separate Python worker authenticated over TLS and returned a verified synthetic artifact digest."
+    },
+    "AT-006": {
+      "status": "PASS",
+      "note": "Persistent identities and attributable configuration versions verified."
+    },
+    "AT-007": {
+      "status": "PASS",
+      "note": "Approved snapshot review found both seeded gaps, with the expected two rule IDs."
+    },
+    "AT-008": {
+      "status": "PASS",
+      "note": "Two agent identities shared a mission room. A real Ollama interpretation cited the source evidence without confirming findings."
+    },
+    "AT-009": {
+      "status": "PASS",
+      "note": "Retrieved original bytes and independently matched SHA-256 and all three boolean observations."
+    },
+    "AT-010": {
+      "status": "PASS",
+      "note": "A parser extracted the mission title from the PDF. JSON, CSV and HTML exports also downloaded."
+    },
+    "AT-011": {
+      "status": "PASS",
+      "note": "Reviewed a new authorized snapshot and resolved both original findings using passing evidence."
+    },
+    "AT-012": {
+      "status": "PASS",
+      "note": "Foreign IDs failed read and write checks. Customer access was restricted to the portal and published reports."
+    },
+    "AT-013": {
+      "status": "PASS",
+      "note": "Rejected a mismatched snapshot, client-selected out-of-scope asset and revoked authorization."
+    },
+    "AT-014": {
+      "status": "PASS",
+      "note": "System stop fenced an in-flight mission and an active external lease, denied late output and rejected new dispatch."
+    },
+    "AT-015": {
+      "status": "PASS",
+      "note": "An unavailable local provider returned DEGRADED and created no external route."
+    },
+    "AT-016": {
+      "status": "PASS",
+      "note": "External and mission workers recovered expired leases. Stale output was rejected, a killed control plane completed one evidence record, and an older revision left resolved findings intact."
+    },
+    "AT-017": {
+      "status": "PASS",
+      "note": "Rejected non-boolean control data and preserved state after an instruction embedded in a room note."
+    },
+    "AT-018": {
+      "status": "PASS",
+      "source": "browser.json",
+      "note": "19 operator workspaces and the customer portal at eight viewport sizes, including 80 dialog checks."
+    },
+    "AT-019": {
+      "status": "PASS",
+      "note": "Encrypted backup restored into a fresh database. A missing disposable S3 object failed verification, was rebuilt from restored bytes and passed an application read. A modified backup was rejected."
+    },
+    "AT-020": {
+      "status": "PASS",
+      "note": "PostgreSQL and API restarted. Session, mission, source hash and authenticated audit chain were preserved."
+    }
+  },
+  "started_at": "2026-12-14T11:17:00.638367+00:00"
+}

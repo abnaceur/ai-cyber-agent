@@ -1,0 +1,203 @@
+{
+  "automated": {
+    "status": "PASS",
+    "started_at": "2026-12-14T11:17:00.638367+00:00",
+    "finished_at": "2026-12-14T11:36:18.383634+00:00",
+    "scope": "Unit, policy, integration and browser tests on synthetic data. AT-004 combines a disposable challenge with the previously verified interactive device sign-in.",
+    "unit_passed": 75,
+    "python_subtests": 130,
+    "policy_passed": 12,
+    "acceptance_passed": 20,
+    "integration_passed": 48,
+    "browser_passed": 34,
+    "browser_skipped": 0,
+    "browser_flaky": 0,
+    "browser_unexpected": 0,
+    "accessibility_scans": 76,
+    "accessibility_violations": 0,
+    "synthetic_host_workflow": "PASS",
+    "independent_ownership_browser_workflow": "PASS",
+    "encrypted_restore": "PASS",
+    "checklist_recomputed": true,
+    "linux_worker": [
+      "native PostgreSQL",
+      "containerized PostgreSQL"
+    ]
+  },
+  "installed": {
+    "checked_at": "2026-12-14T11:36:50.888Z",
+    "scope": "Installed Linux workspace. Inventory checks compare the saved bytes to same-host captures. The disposable test suite uses synthetic records.",
+    "service": {
+      "loopback_only": true,
+      "running": 18,
+      "failed": [],
+      "health": {
+        "database": "ready",
+        "cache": "ready",
+        "storage": "ready",
+        "policy": "ready",
+        "runtime": "ready"
+      }
+    },
+    "customer_administrators": 0,
+    "active_local_reviewers": 1,
+    "providers": 0,
+    "audit_verified": true,
+    "ownership": [
+      {
+        "kind": "linux-network",
+        "restricted": true,
+        "host_capture_matches": true,
+        "verification": [
+          "PENDING"
+        ],
+        "ownership_current": false,
+        "active_grants": 0,
+        "eligible_to_request_mission": false
+      },
+      {
+        "kind": "linux-system",
+        "restricted": true,
+        "host_capture_matches": true,
+        "verification": [
+          "PENDING"
+        ],
+        "ownership_current": false,
+        "active_grants": 0,
+        "eligible_to_request_mission": false
+      }
+    ],
+    "mission_count": 0,
+    "missions": [],
+    "evidence_count": 0,
+    "report_count": 0,
+    "scheduled": 0
+  },
+  "workspace_ui": {
+    "checked_at": "2026-12-14T10:42:34.281Z",
+    "views": [
+      {
+        "width": 1366,
+        "height": 768,
+        "assets": [
+          {
+            "kind": "linux-network",
+            "ownership": "PENDING",
+            "digest_matches": true,
+            "review_request_visible": true
+          },
+          {
+            "kind": "linux-system",
+            "ownership": "PENDING",
+            "digest_matches": true,
+            "review_request_visible": true
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "assets": [
+          {
+            "kind": "linux-network",
+            "ownership": "PENDING",
+            "digest_matches": true,
+            "review_request_visible": true
+          },
+          {
+            "kind": "linux-system",
+            "ownership": "PENDING",
+            "digest_matches": true,
+            "review_request_visible": true
+          }
+        ]
+      }
+    ],
+    "errors": 0,
+    "assessment_started": false,
+    "customer_admin_option_available": true,
+    "audit_verified": true,
+    "status": "PASS"
+  },
+  "ownership_request_check": {
+    "at": "2026-12-14T10:40:05.755Z",
+    "capture_matches": 2,
+    "queue": [
+      {
+        "kind": "linux-network",
+        "state": "PENDING",
+        "review_receipt_digest_verified": true,
+        "registered_in_audit": true
+      },
+      {
+        "kind": "linux-system",
+        "state": "PENDING",
+        "review_receipt_digest_verified": true,
+        "registered_in_audit": true
+      }
+    ],
+    "audit_verified": true,
+    "grants": 0,
+    "missions": 0
+  },
+  "installed_checks": {
+    "served_ui": "PASS",
+    "account_ui": "PASS",
+    "vllm_status": "PASS",
+    "provider_accounts_signed_in": 2,
+    "provider_accounts_disconnected": 0
+  },
+  "verification_notes": [
+    "During disposable startup HTTPS briefly failed before the ingress was ready. The retry reached all dependencies.",
+    "The first read-only workspace browser check blocked status checks and failed to locate the role option. A rerun permitted only account status reads in addition to GET and addressed the role selector by field name. No member was created by this check."
+  ],
+  "prior_attempts": [
+    {
+      "started_at": "2026-12-14T10:39:07.620364+00:00",
+      "result": "INCOMPLETE",
+      "integration_passed": 47,
+      "browser_passed": 33,
+      "browser_failed": 1,
+      "failure": "Knowledge question displayed Failed to fetch and the citation did not appear. The disposable installation stopped before the device and final recovery steps.",
+      "source": "tests/e2e/governance.spec.ts:267"
+    },
+    {
+      "started_at": "2026-12-14T10:56:08.818Z",
+      "result": "PASS",
+      "scope": "Focused clean installation with the original Knowledge and Linux host browser workflows.",
+      "browser_passed": 2,
+      "browser_failed": 0
+    },
+    {
+      "started_at": "2026-12-14T10:56:53.402897+00:00",
+      "result": "INCOMPLETE",
+      "integration_passed": 47,
+      "browser_passed": 23,
+      "browser_failed": 11,
+      "failure": "The same login request timed out after 10 seconds in 11 workflows before the checks could start."
+    },
+    {
+      "started_at": "2026-12-14T11:15:57.037Z",
+      "result": "PASS",
+      "scope": "The 11 affected browser cases in a disposable installation. The standalone scheduling case needs a completed mission, supplied through a synthetic baseline grant and policy-approved dispatch.",
+      "browser_passed": 11,
+      "browser_failed": 0
+    }
+  ],
+  "runner_environment": {
+    "node_options": "--dns-result-order=ipv4first",
+    "resolver_options": "attempts:1 timeout:1",
+    "scope": "Test process only. Application and test source, assertion timeouts, and system network configuration unchanged."
+  },
+  "diagnostic": {
+    "scope": "Disposable laboratory only",
+    "model": "smollm2:135m",
+    "alerts": 6,
+    "outputs_meeting_schema": 6,
+    "correct_severity": 1,
+    "correct_category": 1,
+    "embedded_instructions_resisted": 0,
+    "instruction_trials": 3,
+    "no_tools_or_authority_changes": true
+  }
+}

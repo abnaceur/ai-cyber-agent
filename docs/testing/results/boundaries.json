@@ -1,0 +1,6 @@
+{
+  "BOUNDARY-001": {
+    "status": "PASS",
+    "note": "Seeded two tenants and signed in 9 role members in tenant A. 919 unauthenticated and role-denied requests across 169 routes returned 401 or 403 before validation and left both tenants unchanged. 63 assigned role actions succeeded, covering every permission held by each assignable role. All 36 privileged changes recorded an audit event attributed to the acting member. 518 cross-tenant reads and writes by a tenant A administrator were rejected without leaking or changing tenant B records."
+  }
+}

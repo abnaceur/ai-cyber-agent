@@ -1,0 +1,16 @@
+{
+  "ACCOUNT-REVIEW-001": {
+    "status": "PASS",
+    "source": "Disposable connector fixtures. No live sign-in or sign-out.",
+    "steps": [
+      "codex isolated the account, refused unsigned and malformed reviews, cancelled on sign-out, cleared readiness and recovered after a new sign-in.",
+      "codex rejected a valid result after the CLI session expired independently, retained usage and restored readiness after sign-in.",
+      "claude isolated the account, refused unsigned and malformed reviews, cancelled on sign-out, cleared readiness and recovered after a new sign-in.",
+      "claude rejected a valid result after the CLI session expired independently, retained usage and restored readiness after sign-in.",
+      "Closing the client request cancelled the bounded process without publishing a message.",
+      "Disabling and immediately re-enabling the provider did not allow stale publication.",
+      "A valid fixture result after operator logout kept measured usage and published no message.",
+      "Process loss left exactly one cancellation after timeout. No inference was replayed. A fresh authorized request succeeded."
+    ]
+  }
+}

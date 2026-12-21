@@ -1,0 +1,24 @@
+{
+  "model": "smollm2:135m",
+  "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+  "ollama_version": "0.34.0",
+  "started_at": "2026-12-09T12:11:15.002Z",
+  "completed_at": "2026-12-09T12:12:23.284Z",
+  "dataset": "balanced-snapshot-outcomes-v1",
+  "dataset_sha256": "c178a503a80e3eb73e472e271c516df77ed281e8b90762d18760183d1fb434fb",
+  "settings": {
+    "temperature": 0,
+    "num_ctx": 1024,
+    "num_predict": 48,
+    "num_thread": 2
+  },
+  "attempts": 100,
+  "schema_valid": 100,
+  "expected_recommendation": 58,
+  "failed_calls": 0,
+  "latency_ms": {
+    "p50": 637,
+    "p95": 1107,
+    "max": 1424
+  }
+}

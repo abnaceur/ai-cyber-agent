@@ -1,0 +1,4 @@
+{"bomFormat":"CycloneDX","specVersion":"1.5","components":[
+ {"name":"lodash","version":"4.17.21","purl":"pkg:npm/lodash@4.17.21"},
+ {"name":"express","version":"4.21.0","purl":"pkg:npm/express@4.21.0"},
+ {"name":"internal-utils","version":"1.4.0","purl":"pkg:generic/internal-utils@1.4.0"}]}

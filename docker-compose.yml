@@ -1,0 +1,290 @@
+name: aegis-node
+x-node: &node
+  image: aegis-node-platform:workspace
+  pull_policy: never
+  build:
+    context: .
+    dockerfile: infrastructure/docker/Nodefile
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  networks: [core]
+x-appenv: &appenv
+  DATABASE_URL: postgresql://aegis_app:${DB_APP_PASSWORD:?run make setup}@postgres:5432/aegis
+  AUDIT_KEY: ${AUDIT_KEY:?run make setup}
+  RUNTIME_TOKEN: ${RUNTIME_TOKEN:?run make setup}
+  POLICY_URL: http://opa:8181/v1/data/aegis/execution/allow
+  RUNTIME_URL: http://agent-runtime:8090
+  OBJECT_PASSWORD: ${OBJECT_PASSWORD:?run make setup}
+  REDIS_URL: redis://:${CACHE_PASSWORD:?run make setup}@redis:6379
+  LOCAL_MODEL_URL: http://ollama:11434
+services:
+  postgres:
+    image: postgres:16-bookworm@sha256:5264710be20f409750ac6dc4e5706dcef929c87e241605463f0f9aefa932a8d9
+    environment:
+      POSTGRES_DB: aegis
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?run make setup}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./infrastructure/docker/init-role.sh:/docker-entrypoint-initdb.d/00-role.sh:ro
+    networks: [core]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d aegis"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *node
+    command: [node_modules/.bin/prisma, migrate, deploy, --schema, infrastructure/schema.prisma]
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_ADMIN_PASSWORD}@postgres:5432/aegis
+    depends_on:
+      postgres: {condition: service_healthy}
+  openbao:
+    image: openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9
+    command: [server]
+    environment: {BAO_ADDR: "http://127.0.0.1:8200"}
+    networks: [artifacts]
+    volumes: [bao:/openbao/file, ./infrastructure/openbao/server.hcl:/openbao/config/server.hcl:ro]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  redis:
+    image: redis:7.2-alpine@sha256:05a97a479bc73de66f087dc05b569010772880f778cc8671fa6b8aadee32e5c6
+    command: [redis-server, --requirepass, "${CACHE_PASSWORD}", --maxmemory, 32mb, --maxmemory-policy, noeviction]
+    networks: [core]
+  object-storage:
+    image: chrislusf/seaweedfs:4.46@sha256:08d516132314207d10c8e37cbffc1f32b147d870169688734cc61c6231625b62
+    entrypoint: [/bin/sh, /config/start.sh]
+    tmpfs: ["/tmp:size=24m,nosuid,nodev"]
+    environment:
+      AWS_ACCESS_KEY_ID: aegis-storage
+      AWS_SECRET_ACCESS_KEY: ${OBJECT_PASSWORD}
+    networks: [artifacts]
+    volumes: [objects:/data, ./infrastructure/docker/object-storage.sh:/config/start.sh:ro]
+    mem_limit: 512m
+  rabbitmq:
+    image: rabbitmq:4-management@sha256:c1e33461287f4c53049ce525575f0df77b2a00a88e2593776afbb6c1489bdb81
+    environment: {RABBITMQ_DEFAULT_USER: aegis, RABBITMQ_DEFAULT_PASS: "${AMQP_PASSWORD:?run make setup}", RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2"}
+    volumes: [broker:/var/lib/rabbitmq]
+    networks: [core]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+  event-relay:
+    image: aegis-node-event-relay:local
+    build: {context: ., dockerfile: infrastructure/docker/Relayfile}
+    environment:
+      DATABASE_URL: postgresql://aegis_app:${DB_APP_PASSWORD}@postgres:5432/aegis
+      AMQP_URL: amqp://aegis:${AMQP_PASSWORD}@rabbitmq:5672/%2F?heartbeat=30
+    networks: [core]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+  webhook-dispatcher:
+    <<: *node
+    command: [node, apps/api/dist/dispatcher.js]
+    environment:
+      DATABASE_URL: postgresql://aegis_app:${DB_APP_PASSWORD}@postgres:5432/aegis
+      WEBHOOK_KEY: ${WEBHOOK_KEY:-}
+      WEBHOOK_PRIVATE_HOSTS: ${WEBHOOK_PRIVATE_HOSTS:-}
+      WEBHOOK_CA_FILE: /run/webhook-ca.pem
+    volumes: ["${WEBHOOK_CA_FILE:-./infrastructure/webhooks/no-extra-ca.pem}:/run/webhook-ca.pem:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    # The only service with an outbound integration route; the API stays on internal networks.
+    networks: [core,integrations]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  opa:
+    image: aegis-node-policy:workspace
+    pull_policy: never
+    build: {context: ., dockerfile: infrastructure/docker/Policyfile}
+    command: [run, --server, --authorization=basic, --addr=0.0.0.0:8181, /rules]
+    networks: [policy]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  agent-runtime:
+    image: aegis-node-agent-runtime:latest
+    build: {context: ., dockerfile: infrastructure/docker/Runtimefile}
+    environment: {RUNTIME_TOKEN: "${RUNTIME_TOKEN}", POLICY_URL: "http://opa:8181/v1/data/aegis/execution/allow"}
+    networks: [policy]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 400m
+    cpus: 1
+    pids_limit: 64
+  api:
+    <<: *node
+    command: [node, apps/api/dist/main.js]
+    environment:
+      <<: *appenv
+      CONNECTOR_TOKEN: ${CONNECTOR_TOKEN:?run make setup}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      BOOTSTRAP_TOKEN: ${BOOTSTRAP_TOKEN}
+      PROVIDER_ENDPOINTS: ${PROVIDER_ENDPOINTS:-{}}
+      OWNERSHIP_DNS_SERVERS: ${OWNERSHIP_DNS_SERVERS:-}
+      WEBHOOK_KEY: ${WEBHOOK_KEY:-}
+      OIDC_ENABLED: ${OIDC_ENABLED:-false}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://localhost:${AEGIS_PORT:-8743}}
+    volumes: ["${AEGIS_VAULT_DIR:-./.local}/bao-token:/run/secrets/provider-vault-token:ro"]
+    networks: [core,policy,frontend,models,artifacts,monitoring]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_started}
+      object-storage: {condition: service_started}
+      agent-runtime: {condition: service_started}
+      opa: {condition: service_started}
+  web:
+    <<: *node
+    command: [node_modules/.bin/next, start, apps/web, -p, "3000"]
+    networks: [frontend]
+    environment: {NODE_ENV: production, NEXT_TELEMETRY_DISABLED: "1"}
+  prometheus:
+    image: prom/prometheus@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    profiles: [monitoring]
+    entrypoint: [/bin/sh, -c, 'test -n "$$METRICS_TOKEN" || { echo "Run make setup to create METRICS_TOKEN" >&2; exit 1; }; umask 077; printf %s "$$METRICS_TOKEN" > /tmp/metrics-token; unset METRICS_TOKEN; exec /bin/prometheus --config.file=/etc/prometheus/aegis.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=15d --web.listen-address=:9090']
+    environment: {METRICS_TOKEN: "${METRICS_TOKEN:-}"}
+    volumes:
+      - ./infrastructure/monitoring/prometheus.yml:/etc/prometheus/aegis.yml:ro
+      - ./infrastructure/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - metrics:/prometheus
+    networks: [monitoring]
+    read_only: true
+    tmpfs: ["/tmp:size=1m,mode=0700,uid=65534"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    depends_on: [api]
+  traefik:
+    image: traefik:v3.7.10@sha256:9c3b91d5fb7770853ca5c1124a23c34bf2d9b47ffaebeab2614cbaf410dcb2ac
+    command: [--entrypoints.https.address=:8443, --providers.file.filename=/routes.yml, --providers.file.watch=false, --log.level=ERROR]
+    ports: ["${AEGIS_BIND:-127.0.0.1}:${AEGIS_PORT:-8743}:8443"]
+    volumes:
+      - ./infrastructure/traefik/routes.yml:/routes.yml:ro
+      - ./.local/tls.crt:/certs/tls.crt:ro
+      - ./.local/tls.key:/certs/tls.key:ro
+    networks: [edge,frontend]
+    depends_on: [web,api]
+  identity-db:
+    profiles: [identity]
+    image: postgres:16-bookworm@sha256:5264710be20f409750ac6dc4e5706dcef929c87e241605463f0f9aefa932a8d9
+    environment: {POSTGRES_DB: keycloak, POSTGRES_PASSWORD: "${IDP_DB_PASSWORD}"}
+    volumes: [identity:/var/lib/postgresql/data]
+    networks: [core]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d keycloak]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  keycloak:
+    profiles: [identity]
+    image: quay.io/keycloak/keycloak:26.7.3@sha256:ff4257d0d64efbe99ed1ddfaf07765cc3c36dc7518bf8324d41961327f441c54
+    command: [start, --import-realm]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://identity-db:5432/keycloak
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: ${IDP_DB_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: aegis-operator
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${IDP_ADMIN_PASSWORD}
+      KC_HOSTNAME: ${PUBLIC_ORIGIN:-https://localhost:${AEGIS_PORT:-8743}}/identity
+      KC_HTTP_RELATIVE_PATH: /identity
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      JAVA_OPTS_KC_HEAP: -Xms128m -Xmx384m
+    mem_limit: 900m
+    networks: [core,frontend]
+    volumes: ["${IDP_REALM_FILE:-./.local/aegis-realm.json}:/opt/keycloak/data/import/aegis-realm.json:ro"]
+    depends_on:
+      identity-db: {condition: service_healthy}
+  codex-connector:
+    image: aegis-node-codex-connector:latest
+    profiles: [external-agents]
+    build: {context: ., dockerfile: infrastructure/docker/Codexfile}
+    environment: {CONNECTOR_TOKEN: "${CONNECTOR_TOKEN}"}
+    networks: [models,model-download]
+    volumes: ["codex-accounts:/var/lib/aegis-agents"]
+    read_only: true
+    tmpfs: ["/tmp:size=96m,nosuid,nodev,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 500m
+    pids_limit: 96
+  # Official Claude Code CLI. Each organization signs in with its own Claude account from the operator
+  # terminal (make agent-login AGENT=claude ORG=<id>); the web application never handles Claude credentials.
+  claude-connector:
+    image: aegis-node-claude-connector:latest
+    profiles: [external-agents]
+    build: {context: ., dockerfile: infrastructure/docker/Claudefile}
+    environment: {CONNECTOR_TOKEN: "${CONNECTOR_TOKEN}"}
+    networks: [models,model-download]
+    volumes: ["claude-accounts:/var/lib/aegis-agents"]
+    read_only: true
+    tmpfs: ["/tmp:size=96m,nosuid,nodev,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 700m
+    pids_limit: 128
+  ollama:
+    image: ollama/ollama:0.34.0@sha256:684d8674b4315fa18f4f0e973a118ec2652ed96f67563277839985175858e0ba
+    profiles: [local-inference]
+    networks: [models,model-download]
+    volumes: [models:/root/.ollama]
+    environment: {OLLAMA_NUM_PARALLEL: "1", OLLAMA_MAX_LOADED_MODELS: "1", OLLAMA_NO_CLOUD: "1"}
+    cpus: 2
+    mem_limit: 2g
+  # Optional self-hosted vLLM server (F-014). It has no accounts; the API reaches it only when PROVIDER_ENDPOINTS declares it.
+  vllm:
+    image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+    profiles: [vllm-inference]
+    networks: [models,model-download]
+    volumes: [vllm-models:/root/.cache/huggingface]
+    environment: {VLLM_NO_USAGE_STATS: "1", DO_NOT_TRACK: "1", HF_HUB_DISABLE_TELEMETRY: "1"}
+    command: ["--model","${VLLM_MODEL:-Qwen/Qwen2.5-0.5B-Instruct}","--served-model-name","${VLLM_SERVED_NAME:-qwen2.5-0.5b-instruct}","--dtype","half","--max-model-len","4096","--gpu-memory-utilization","${VLLM_GPU_MEMORY:-0.6}","--enforce-eager"]
+    ipc: host
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]}}}
+    healthcheck: {test: ["CMD","python3","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"], interval: 15s, timeout: 5s, retries: 40, start_period: 120s}
+networks:
+  monitoring:
+    internal: true
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.112/28"}]}
+  artifacts:
+    internal: true
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.96/28"}]}
+  core:
+    internal: true
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.0/28"}]}
+  frontend:
+    internal: true
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.16/28"}]}
+  policy:
+    internal: true
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.32/28"}]}
+  models:
+    internal: true
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.48/28"}]}
+  edge:
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.64/28"}]}
+  integrations:
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.128/28"}]}
+  model-download:
+    ipam: {config: [{subnet: "${AEGIS_SUBNET:-10.218.78}.80/28"}]}
+volumes:
+  metrics:
+  codex-accounts: {}
+  claude-accounts: {}
+  bao: {}
+  objects: {}
+  broker: {}
+  identity: {}
+  db: {}
+  models: {}
+  vllm-models: {}

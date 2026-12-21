@@ -1,0 +1,12 @@
+FROM node:24.16.0-bookworm-slim@sha256:2c87ef9bd3c6a3bd4b472b4bec2ce9d16354b0c574f736c476489d09f560a203
+WORKDIR /srv
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY services/claude-connector/package*.json ./
+RUN npm ci --omit=dev --no-fund --no-audit && node_modules/.bin/claude --version
+COPY services/agent-connector ./agent-connector
+COPY services/claude-connector/server.mjs ./claude-connector/server.mjs
+COPY --chmod=755 services/claude-connector/agent-login /usr/local/bin/agent-login
+# Per-organization Claude Code configuration directories live on a named volume owned by the runtime user.
+RUN mkdir -p /var/lib/aegis-agents && chown node:node /var/lib/aegis-agents && chmod 700 /var/lib/aegis-agents
+USER node
+CMD ["node","claude-connector/server.mjs"]

@@ -1,0 +1,6 @@
+{
+  "APPROVAL-001": {
+    "status": "PASS",
+    "note": "A reviewer denial recorded its reason, closed the task graph and blocked later approval. Separation required a second approving member before it could be enabled. The requester was refused both decisions and each refusal was audited. A reviewer could not change the policy and another tenant could not see the request. An independent reviewer approved and the mission completed through every policy check. Relaxing separation was audited and self-approval resumed."
+  }
+}

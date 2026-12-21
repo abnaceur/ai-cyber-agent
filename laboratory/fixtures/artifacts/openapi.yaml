@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info: {title: Synthetic orders API, version: "1"}
+servers: [{url: "http://orders.example.test"}]
+components:
+  securitySchemes:
+    key: {type: apiKey, in: query, name: api_key}
+paths:
+  /orders:
+    get:
+      security: [{key: []}]
+      responses: {"200": {description: ok}, "401": {description: unauthenticated}}
+  /health:
+    get:
+      security: []
+      responses: {"200": {description: ok}}

@@ -1,0 +1,1 @@
+{"name":"@aegis/codex-connector","version":"0.1.0","private":true,"type":"module","dependencies":{"@openai/codex":"0.175.0"}}

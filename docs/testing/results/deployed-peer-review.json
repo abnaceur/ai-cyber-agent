@@ -1,0 +1,17 @@
+[
+  {
+    "mission": "Object storage posture",
+    "outcome": "AI interpretation · Recommendation rejected by evidence validation. 1 of 3 observed settings have gaps. Independent review required.",
+    "evidence_id": "4ebc6c20-5ca0-4026-bb34-cbcbb8fe7188"
+  },
+  {
+    "mission": "Identity control review",
+    "outcome": "AI interpretation · Suggested next step: Review passing controls.",
+    "evidence_id": "9ed4d2ea-a7f9-46e0-b327-74cf4ac9fc1a"
+  },
+  {
+    "mission": "Container baseline",
+    "outcome": "AI interpretation · Suggested next step: Review observed gaps.",
+    "evidence_id": "7f24fe66-1cfe-4a86-affb-f7f2a649caf2"
+  }
+]

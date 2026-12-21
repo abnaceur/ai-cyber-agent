@@ -1,0 +1,17 @@
+{
+  "suite": "WORKER-NATIVE",
+  "checked_at": "2026-12-14T10:40:45.634Z",
+  "os": "Linux",
+  "architecture": "x64",
+  "database": "Disposable PostgreSQL container",
+  "worker_sha256": "4d38a64439a87c5205247136f989e455df2bfd892455ea1373ff1dcd2a245983",
+  "storage": "POSIX 0600",
+  "steps": [
+    "Native identity reopened, foreign enrollment denied and own enrollment approved",
+    "Trusted TLS heartbeat, native inventory and independently verified digest completed",
+    "Old identity denied and queued work completed after rotation",
+    "Revoked worker could not reconnect"
+  ],
+  "status": "PASS",
+  "python": "3.12.3"
+}

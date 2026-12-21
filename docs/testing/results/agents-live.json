@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-13T14:47:37.566Z",
+  "organization": "fc770c35-ad5c-4f34-b376-1f0962276782",
+  "accounts": {
+    "codex": {
+      "state": "AUTHENTICATED",
+      "version": "0.175.0",
+      "features": [
+        "F-015",
+        "F-018",
+        "F-019"
+      ],
+      "steps": [
+        "Account health ready. Credential attachment refused.",
+        "One cited, schema-validated interpretation and one completed usage record.",
+        "Account remains authenticated. Live logout skipped."
+      ],
+      "checked_at": "2026-12-13T14:47:37.580Z",
+      "usage": {
+        "id": "239e6120-4c67-4deb-a7cd-3a3b3a5b5dae",
+        "outcome": "COMPLETED",
+        "input_tokens": 11987,
+        "output_tokens": 18,
+        "cost_usd": null,
+        "duration_ms": 7387
+      },
+      "mission": "2c34f3b7-5519-41b1-889f-0fb4e1dbfe57",
+      "message": "b4bac872-6b83-44ef-a381-f3ea6f839c72",
+      "evidence": "398cfbe1-99ee-494d-bef2-5b6618015937",
+      "status": "PASS_SIGNED_IN",
+      "final_state": "AUTHENTICATED"
+    },
+    "claude": {
+      "state": "AUTHENTICATED",
+      "version": "2.1.341",
+      "features": [
+        "F-016"
+      ],
+      "steps": [
+        "Account health ready. Credential attachment refused.",
+        "One cited, schema-validated interpretation and one completed usage record.",
+        "Account remains authenticated. Live logout skipped."
+      ],
+      "checked_at": "2026-12-13T14:47:37.664Z",
+      "usage": {
+        "id": "023f8e91-47be-4314-9cb2-d6995168107e",
+        "outcome": "COMPLETED",
+        "input_tokens": 2,
+        "output_tokens": 57,
+        "cost_usd": "0.005270",
+        "duration_ms": 1967
+      },
+      "mission": "2c34f3b7-5519-41b1-889f-0fb4e1dbfe57",
+      "message": "7011e77c-ea42-4a0e-8100-0dcb5141f0df",
+      "evidence": "398cfbe1-99ee-494d-bef2-5b6618015937",
+      "status": "PASS_SIGNED_IN",
+      "final_state": "AUTHENTICATED"
+    }
+  },
+  "status": "PASS_SIGNED_IN"
+}

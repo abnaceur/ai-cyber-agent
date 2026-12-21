@@ -1,0 +1,170 @@
+[
+  {
+    "theme": "dark",
+    "foreground": "text",
+    "background": "bg",
+    "contrast": 16.19,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "text",
+    "background": "side",
+    "contrast": 15.56,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "text",
+    "background": "panel",
+    "contrast": 14.56,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "text",
+    "background": "surface",
+    "contrast": 13.29,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "muted",
+    "background": "bg",
+    "contrast": 8.39,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "muted",
+    "background": "side",
+    "contrast": 8.06,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "muted",
+    "background": "panel",
+    "contrast": 7.54,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "muted",
+    "background": "surface",
+    "contrast": 6.89,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "accent",
+    "background": "bg",
+    "contrast": 11.29,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "accent",
+    "background": "side",
+    "contrast": 10.86,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "accent",
+    "background": "panel",
+    "contrast": 10.16,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "foreground": "accent",
+    "background": "surface",
+    "contrast": 9.27,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "text",
+    "background": "bg",
+    "contrast": 14.88,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "text",
+    "background": "side",
+    "contrast": 15.95,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "text",
+    "background": "panel",
+    "contrast": 16.12,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "text",
+    "background": "surface",
+    "contrast": 14.29,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "muted",
+    "background": "bg",
+    "contrast": 6.01,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "muted",
+    "background": "side",
+    "contrast": 6.45,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "muted",
+    "background": "panel",
+    "contrast": 6.51,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "muted",
+    "background": "surface",
+    "contrast": 5.78,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "accent",
+    "background": "bg",
+    "contrast": 6.63,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "accent",
+    "background": "side",
+    "contrast": 7.11,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "accent",
+    "background": "panel",
+    "contrast": 7.18,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "foreground": "accent",
+    "background": "surface",
+    "contrast": 6.37,
+    "passes": true
+  }
+]

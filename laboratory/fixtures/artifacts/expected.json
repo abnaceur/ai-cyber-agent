@@ -1,0 +1,104 @@
+{
+ "openapi": {
+  "file": "openapi.yaml",
+  "failing": [
+   "authErrorsDocumented",
+   "httpsServers",
+   "noCredentialsInQuery",
+   "operationsAuthenticated"
+  ],
+  "fields": 6
+ },
+ "source": {
+  "file": "source.py",
+  "failing": [
+   "noHardcodedSecrets",
+   "noShellInjection",
+   "noSqlStringBuilding"
+  ],
+  "fields": 6
+ },
+ "sbom": {
+  "file": "sbom.json",
+  "failing": [
+   "componentsIdentified",
+   "componentsVersioned",
+   "noCriticalVulnerabilities",
+   "noKnownVulnerabilities"
+  ],
+  "fields": 4
+ },
+ "certificate": {
+  "file": "certificate.pem",
+  "failing": [
+   "caIssued",
+   "modernSignature"
+  ],
+  "fields": 6
+ },
+ "kubernetes": {
+  "file": "kubernetes.yaml",
+  "failing": [
+   "imagesPinned",
+   "resourceLimitsSet"
+  ],
+  "fields": 8
+ },
+ "dockerfile": {
+  "file": "Dockerfile",
+  "failing": [
+   "baseImagesPinned",
+   "healthcheckDefined",
+   "noSecretsInBuild"
+  ],
+  "fields": 5
+ },
+ "http-headers": {
+  "file": "headers.txt",
+  "failing": [
+   "frameProtection",
+   "httpOnlyCookies",
+   "noVersionBanner"
+  ],
+  "fields": 7
+ },
+ "firewall": {
+  "file": "iptables.txt",
+  "failing": [
+   "adminPortsRestricted",
+   "logDenials"
+  ],
+  "fields": 4
+ },
+ "terraform": {
+  "file": "terraform.json",
+  "failing": [
+   "storageEncrypted"
+  ],
+  "fields": 5
+ },
+ "iam-policy": {
+  "file": "iam.json",
+  "failing": [
+   "noWildcardActions"
+  ],
+  "fields": 5
+ },
+ "postgresql": {
+  "file": "postgresql.conf",
+  "failing": [
+   "hostConnectionsRequireTls",
+   "scramPasswords"
+  ],
+  "fields": 6
+ },
+ "file": {
+  "file": "file.b64",
+  "failing": [
+   "noKnownBadNetworkIndicators",
+   "noScriptDropper",
+   "notExecutable"
+  ],
+  "fields": 5
+ }
+}

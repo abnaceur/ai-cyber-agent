@@ -1,0 +1,176 @@
+{
+  "observed_at": "2026-12-13T19:08:35.887Z",
+  "ingress": "https://localhost:8743",
+  "services": [
+    {
+      "Service": "agent-runtime",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "api",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "claude-connector",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "codex-connector",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "event-relay",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "identity-db",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "keycloak",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "migrate",
+      "State": "exited",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "object-storage",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "ollama",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "opa",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "openbao",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "postgres",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "rabbitmq",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "redis",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "traefik",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "vllm",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "web",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "webhook-dispatcher",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    }
+  ],
+  "matches_built_image": [
+    "web",
+    "api",
+    "opa",
+    "codex-connector",
+    "claude-connector"
+  ],
+  "applied_migrations": 33,
+  "api": {
+    "status": "ready",
+    "database": "ready",
+    "cache": "ready",
+    "storage": "ready",
+    "policy": "ready",
+    "runtime": "ready"
+  },
+  "providers": [
+    {
+      "kind": "claude",
+      "model": "sonnet",
+      "status": "READY"
+    },
+    {
+      "kind": "codex",
+      "model": "default",
+      "status": "READY"
+    },
+    {
+      "kind": "ollama",
+      "model": "smollm2:135m",
+      "status": "READY"
+    },
+    {
+      "kind": "vllm",
+      "model": "qwen2.5-0.5b-instruct",
+      "status": "READY"
+    }
+  ],
+  "snapshot_review_count": 5,
+  "evidence_count": 5,
+  "reviews_in_progress": 0,
+  "account_states": {
+    "codex": {
+      "state": "AUTHENTICATED",
+      "version": "0.175.0",
+      "review_usage_reconciled": true,
+      "citation_verified": true
+    },
+    "claude": {
+      "state": "AUTHENTICATED",
+      "version": "2.1.341",
+      "review_usage_reconciled": true,
+      "citation_verified": true
+    }
+  },
+  "initial_denials_without_dispatch": true
+}

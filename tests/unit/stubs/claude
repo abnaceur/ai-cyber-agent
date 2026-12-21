@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+// Stand-in for the Claude Code CLI in connector tests. Records each call's arguments and environment.
+import {appendFileSync,existsSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+const a=process.argv.slice(2);const dir=process.env.CLAUDE_CONFIG_DIR;
+if(a[0]==='--version'){console.log('2.1.341 (Claude Code)');process.exit(0)}
+appendFileSync(dir+'/calls.jsonl',JSON.stringify({args:a,env:Object.keys(process.env),cwd:process.cwd()})+'\n');
+const auth=existsSync(dir+'/stub-auth')?readFileSync(dir+'/stub-auth','utf8').trim():'none';
+if(a[0]==='auth'&&a[1]==='status'){
+ console.log(JSON.stringify({loggedIn:auth!=='none',apiProvider:'firstParty',loginExpiresAt:auth==='expired'?'2001-01-01T00:00:00.000Z':'2099-01-03T00:00:00.000Z',authMethod:['slow','expired'].includes(auth)?'claude.ai':auth}));process.exit(auth==='none'?1:0)
+}
+if(a[0]==='auth'&&a[1]==='logout'){if(existsSync(dir+'/logout-error'))process.exit(1);rmSync(dir+'/stub-auth',{force:true});process.exit(0)}
+if(a[0]==='-p'){
+ writeFileSync(dir+'/pid',String(process.pid));
+ const end=Date.now()+30000;
+ while(existsSync(dir+'/held')){
+  if(Date.now()>end)process.exit(1);
+  await new Promise(resolve=>setTimeout(resolve,75));
+ }
+ if(auth==='slow')setTimeout(()=>{},60000);
+ else console.log(JSON.stringify({type:'result',is_error:false,result:'{"next_step":"review_gaps"}',structured_output:{next_step:'review_gaps',...(existsSync(dir+'/invalid-output')?{permission:'invalid'}:{})},usage:{input_tokens:120,output_tokens:9},total_cost_usd:0.0012}));
+}

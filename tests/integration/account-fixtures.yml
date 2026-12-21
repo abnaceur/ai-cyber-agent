@@ -1,0 +1,11 @@
+# Only combined with docker-compose.yml inside a disposable acceptance project.
+# No external network or persistent account volume. The test flags live in tmpfs.
+services:
+  codex-connector:
+    environment: {CODEX_BIN: /fixtures/codex, AGENT_HOME: /tmp/accounts}
+    networks: !override [models]
+    volumes: !override ["./tests/unit/stubs:/fixtures:ro"]
+  claude-connector:
+    environment: {CLAUDE_BIN: /fixtures/claude, AGENT_HOME: /tmp/accounts}
+    networks: !override [models]
+    volumes: !override ["./tests/unit/stubs:/fixtures:ro"]

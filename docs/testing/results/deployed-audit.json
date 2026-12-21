@@ -1,0 +1,11 @@
+{
+  "verified_at": "2026-12-13T19:08:39.879Z",
+  "receipt_events": 307,
+  "verified_events": 307,
+  "observed_hash_versions": [
+    1,
+    2
+  ],
+  "result": "PASS",
+  "scope": "Installed laboratory. Fresh signed checkpoint compared through the authenticated API."
+}

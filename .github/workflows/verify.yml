@@ -1,0 +1,58 @@
+name: verify
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with: {node-version: 24, cache: npm}
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils python3-cryptography python3-venv
+      - run: npm ci && npx prisma generate && npm run typecheck && make test
+      - run: npx playwright install --with-deps chromium
+      - run: make test-e2e
+  worker-identity:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with: {node-version: 24, cache: npm}
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with: {python-version: '3.12'}
+      - name: Select native PostgreSQL on macOS
+        if: runner.os == 'macOS'
+        run: |
+          brew list postgresql@16 >/dev/null 2>&1 || brew install postgresql@16
+          echo "PG_BIN=$(brew --prefix postgresql@16)/bin" >> "$GITHUB_ENV"
+      - name: Select native PostgreSQL on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $postgres = Get-ChildItem 'C:\Program Files\PostgreSQL' -Directory |
+            Where-Object { $_.Name -match '^\d+$' -and [int]$_.Name -ge 16 -and (Test-Path "$($_.FullName)\bin\pg_ctl.exe") } |
+            Sort-Object { [int]$_.Name } -Descending | Select-Object -First 1
+          if (-not $postgres) { throw 'Install PostgreSQL 16 or later on the runner.' }
+          "PG_BIN=$($postgres.FullName)\bin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - run: npm ci && npx prisma generate && npm run build:api
+      - if: runner.os == 'Windows'
+        run: python tests/unit/test_worker_identity.py
+      - if: runner.os != 'Windows'
+        run: python3 tests/unit/test_worker_identity.py
+      - if: runner.os == 'Linux'
+        run: node tests/integration/worker-native.mjs --docker
+      - if: runner.os != 'Linux'
+        run: node tests/integration/worker-native.mjs
+      - name: Save native result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: worker-${{ runner.os }}
+          path: test-results/worker-native.json
+          if-no-files-found: error

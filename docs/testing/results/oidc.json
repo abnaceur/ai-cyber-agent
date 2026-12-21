@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": [
+    "authorization code + PKCE",
+    "explicit issuer and subject binding",
+    "TOTP enrollment and verification",
+    "mapped reviewer role",
+    "password fallback denied"
+  ]
+}

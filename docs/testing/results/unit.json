@@ -1,0 +1,20 @@
+{
+  "tested_at": "2026-12-14T10:38:41.250113+00:00",
+  "commands": [
+    "make test",
+    "docker run --rm --network none -v \"$PWD/tests/security/policies:/tests:ro\" \"$(docker inspect --format '{{.Image}}' aegis-node-opa-1)\" test --format=json /rules /tests"
+  ],
+  "node": "24.16.0",
+  "node_tests": 21,
+  "jest_tests": 13,
+  "vitest_tests": 3,
+  "python_tests": 38,
+  "pytest_subtests": 130,
+  "opa_tests": 12,
+  "typechecks": {
+    "api": "PASS",
+    "web": "PASS"
+  },
+  "build_api": "PASS",
+  "status": "PASS"
+}

@@ -1,0 +1,103 @@
+{
+ "version": "2026.12",
+ "entries": [
+  {
+   "id": "cisa-kev",
+   "name": "Known exploited vulnerabilities",
+   "version": "1.0.0",
+   "kind": "knowledge-feed",
+   "summary": "Daily catalog of vulnerabilities with known exploitation, enriching findings and answers.",
+   "min_platform": "0.1.0",
+   "definition": {
+    "feed": {
+     "kind": "kev",
+     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+     "license": "public-domain",
+     "interval_hours": 24
+    }
+   },
+   "review": {
+    "sha256": "63ea32c27cd0a32044e3a376ee99445dd7eaa7f9e8d7b0e671a1d9546a90ae14",
+    "reviewer": "AEGIS NODE maintainers"
+   }
+  },
+  {
+   "id": "endpoint-baseline-rules",
+   "name": "Endpoint detection baseline",
+   "version": "1.2.0",
+   "kind": "detection-pack",
+   "summary": "Detection rules for encoded shells, beaconing, mass renames and new scheduled tasks.",
+   "min_platform": "0.1.0",
+   "definition": {
+    "rules": [
+     {
+      "name": "Encoded shell command",
+      "event_type": "process.encoded_command",
+      "severity": "HIGH"
+     },
+     {
+      "name": "Network beaconing",
+      "event_type": "network.beacon",
+      "severity": "HIGH"
+     },
+     {
+      "name": "Mass file rename",
+      "event_type": "file.mass_rename",
+      "severity": "CRITICAL"
+     },
+     {
+      "name": "New scheduled task",
+      "event_type": "process.scheduled_task",
+      "severity": "MEDIUM"
+     }
+    ]
+   },
+   "review": {
+    "sha256": "2abdab2c852c8eeed56359063071cac94564b40fdcbf288eaeaac5a3a4c1a8bb",
+    "reviewer": "AEGIS NODE maintainers"
+   }
+  },
+  {
+   "id": "identity-rules-next",
+   "name": "Identity detection pack",
+   "version": "2.0.0",
+   "kind": "detection-pack",
+   "summary": "Identity rules that need platform 2.0.",
+   "min_platform": "2.0.0",
+   "definition": {
+    "rules": [
+     {
+      "name": "MFA fatigue",
+      "event_type": "identity.mfa_denied",
+      "severity": "HIGH"
+     }
+    ]
+   },
+   "review": {
+    "sha256": "abe1a11c5042730ff394a0dd7e83469d58539f4ed8f80f820b42a206dd94ba91",
+    "reviewer": "AEGIS NODE maintainers"
+   }
+  },
+  {
+   "id": "community-cloud-rules",
+   "name": "Community cloud rules",
+   "version": "0.3.0",
+   "kind": "detection-pack",
+   "summary": "Submitted by the community and not yet reviewed.",
+   "min_platform": "0.1.0",
+   "definition": {
+    "rules": [
+     {
+      "name": "Storage made public",
+      "event_type": "storage.public_read",
+      "severity": "HIGH"
+     }
+    ]
+   },
+   "review": {
+    "sha256": null,
+    "reviewer": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  template:
+    spec:
+      securityContext: {runAsNonRoot: true}
+      containers:
+      - name: web
+        image: registry.example.test/web:latest
+        securityContext: {readOnlyRootFilesystem: true, allowPrivilegeEscalation: false}

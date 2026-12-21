@@ -1,0 +1,12 @@
+{
+  "runtime": "Python deterministic snapshot.v1",
+  "model": null,
+  "dataset": "paired-boolean-v1",
+  "dataset_sha256": "26ac4d89ebe3904e79be23910cd02bbd37089ecb73eb4bb14007b2a22fd4e074",
+  "snapshots": 109,
+  "true_positive": 89,
+  "false_positive": 0,
+  "true_negative": 455,
+  "false_negative": 0,
+  "executed_at": "2026-12-13T19:04:33.459082+00:00"
+}

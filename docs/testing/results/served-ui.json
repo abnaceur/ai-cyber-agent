@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-14T11:37:14.466Z",
+  "status": "PASS",
+  "host": "https://localhost:8743",
+  "sources": {
+    "web": {
+      "files": 34,
+      "all_matched": true
+    },
+    "api": {
+      "files": 51,
+      "all_matched": true
+    },
+    "codex-connector": {
+      "files": 3,
+      "all_matched": true
+    },
+    "claude-connector": {
+      "files": 4,
+      "all_matched": true
+    },
+    "opa": {
+      "files": 3,
+      "all_matched": true
+    }
+  },
+  "pages": {
+    "/": {
+      "private_no_store": true,
+      "styles_and_scripts": 9
+    },
+    "/portal": {
+      "private_no_store": true,
+      "styles_and_scripts": 9
+    }
+  },
+  "static_files": {
+    "scripts": 8,
+    "styles": 1,
+    "matched_container_sha256": true,
+    "immutable": true
+  }
+}

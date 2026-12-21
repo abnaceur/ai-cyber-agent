@@ -1,0 +1,12 @@
+{
+  "id": "session-monitoring-v1",
+  "name": "Account protection coverage",
+  "datasetVersion": "1.0.0",
+  "description": "Compare defensive alerts to a synthetic account event timeline.",
+  "events": [
+    {"id":"evt-001","offsetSeconds":0,"type":"session.login","expectedAlert":false},
+    {"id":"evt-002","offsetSeconds":30,"type":"identity.mfa_denied","expectedAlert":true},
+    {"id":"evt-003","offsetSeconds":60,"type":"identity.account_locked","expectedAlert":true},
+    {"id":"evt-004","offsetSeconds":120,"type":"identity.review_complete","expectedAlert":false}
+  ]
+}

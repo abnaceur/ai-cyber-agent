@@ -1,0 +1,19 @@
+{
+  "organization": "fc770c35-ad5c-4f34-b376-1f0962276782",
+  "checked_at": "2026-12-13T14:45:34.083Z",
+  "source": "Installed official device-only connector before upgrade",
+  "version": "0.175.0",
+  "initial_state": "AUTHENTICATION_REQUIRED",
+  "initial_check": "2026-12-13T11:43:45.801Z",
+  "device_started_at": "2026-12-13T14:40:14.491Z",
+  "device_start_event": "2345da7a-3443-48cd-ac06-d5966c12d330",
+  "audit_verified": true,
+  "accountAuthenticated": true,
+  "completedDeviceSignIn": true,
+  "accountType": "ChatGPT",
+  "status_fields": [
+    "state",
+    "version"
+  ],
+  "sign_out": "NOT_REQUESTED"
+}

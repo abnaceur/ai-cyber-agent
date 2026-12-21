@@ -1,0 +1,2 @@
+FROM openpolicyagent/opa@sha256:c27606704188a425b587e753883f511540906952b26727fb1d98241f27668b8d
+COPY infrastructure/policies/*.rego /rules/

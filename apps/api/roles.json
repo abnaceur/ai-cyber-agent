@@ -1,0 +1,104 @@
+{
+ "SUPER_ADMIN": [
+  "workspace.read",
+  "evidence.read",
+  "report.read",
+  "mission.create",
+  "asset.create",
+  "agent.configure",
+  "message.create",
+  "report.generate",
+  "mission.approve",
+  "finding.review",
+  "report.publish",
+  "grant.issue",
+  "policy.manage",
+  "provider.manage",
+  "member.manage",
+  "auditlog.read",
+  "system.emergency_stop",
+  "organization.create",
+  "evidence.hold"
+ ],
+ "ORGANIZATION_ADMIN": [
+  "workspace.read",
+  "evidence.read",
+  "report.read",
+  "mission.create",
+  "asset.create",
+  "agent.configure",
+  "message.create",
+  "report.generate",
+  "mission.approve",
+  "finding.review",
+  "report.publish",
+  "grant.issue",
+  "policy.manage",
+  "provider.manage",
+  "member.manage",
+  "auditlog.read",
+  "evidence.hold"
+ ],
+ "SECURITY_DIRECTOR": [
+  "workspace.read",
+  "evidence.read",
+  "report.read",
+  "mission.create",
+  "asset.create",
+  "agent.configure",
+  "message.create",
+  "report.generate",
+  "mission.approve",
+  "finding.review",
+  "report.publish",
+  "policy.manage",
+  "auditlog.read",
+  "evidence.hold"
+ ],
+ "MISSION_MANAGER": [
+  "workspace.read",
+  "evidence.read",
+  "report.read",
+  "mission.create",
+  "asset.create",
+  "agent.configure",
+  "message.create",
+  "report.generate"
+ ],
+ "SECURITY_ANALYST": [
+  "workspace.read",
+  "evidence.read",
+  "report.read",
+  "asset.create",
+  "message.create"
+ ],
+ "AGENT_OPERATOR": [
+  "workspace.read",
+  "evidence.read",
+  "report.read",
+  "agent.configure"
+ ],
+ "SECURITY_REVIEWER": [
+  "workspace.read",
+  "evidence.read",
+  "report.read",
+  "mission.approve",
+  "finding.review",
+  "report.publish",
+  "message.create"
+ ],
+ "COMPLIANCE_AUDITOR": [
+  "workspace.read",
+  "evidence.read",
+  "report.read",
+  "auditlog.read",
+  "evidence.hold"
+ ],
+ "CUSTOMER_ADMIN": [
+  "portal.read",
+  "grant.issue"
+ ],
+ "CUSTOMER_VIEWER": [
+  "portal.read"
+ ]
+}

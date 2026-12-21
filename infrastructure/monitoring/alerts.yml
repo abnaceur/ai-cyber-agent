@@ -1,0 +1,18 @@
+groups:
+  - name: aegis-readiness
+    rules:
+      - alert: AegisDependencyUnavailable
+        expr: aegis_dependency_up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $labels.dependency }} is unavailable to the control plane"}
+      - alert: AegisControlPlaneDown
+        expr: up{job="aegis-control-plane"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "The control plane metrics endpoint is not answering"}
+      - alert: AegisHealthSamplerStalled
+        expr: aegis_health_sample_age_seconds > 60
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Readiness sampling has stopped"}

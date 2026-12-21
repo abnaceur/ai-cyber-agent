@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  template:
+    spec:
+      securityContext: {runAsNonRoot: true}
+      containers:
+      - name: web
+        image: registry.example.test/web@sha256:3b9c1f0b4d1e2a7c5f6e8d9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c
+        securityContext: {readOnlyRootFilesystem: true, allowPrivilegeEscalation: false}
+        resources: {limits: {cpu: 500m, memory: 256Mi}}

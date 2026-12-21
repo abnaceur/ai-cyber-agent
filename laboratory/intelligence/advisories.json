@@ -1,0 +1,16 @@
+{
+  "dataset": "aegis-synthetic-intelligence",
+  "version": "2026-12-10",
+  "notice": "Synthetic laboratory records. Identifiers use the SYN prefix and do not describe real vulnerabilities or threats.",
+  "advisories": [
+    {"id": "SYN-2026-0101", "package": "lodash", "ecosystem": "npm", "introduced": "0", "fixed": "4.17.21", "severity": "CRITICAL"},
+    {"id": "SYN-2026-0102", "package": "requests", "ecosystem": "pypi", "introduced": "2.0.0", "fixed": "2.32.0", "severity": "HIGH"},
+    {"id": "SYN-2026-0103", "package": "log4j-core", "ecosystem": "maven", "introduced": "2.0.0", "fixed": "2.17.1", "severity": "CRITICAL"},
+    {"id": "SYN-2026-0104", "package": "express", "ecosystem": "npm", "introduced": "4.0.0", "fixed": "4.20.0", "severity": "MEDIUM"}
+  ],
+  "indicators": [
+    {"id": "SYN-IOC-0001", "type": "domain", "value": "update-check.invalid"},
+    {"id": "SYN-IOC-0002", "type": "ip", "value": "198.51.100.23"},
+    {"id": "SYN-IOC-0003", "type": "sha256", "value": "0f5b25cd58ec0bd0d0e1a4ae4b5c0b8fb8bd4fbb7b1d5d6b8f1b3e0e2c1a7d9e"}
+  ]
+}

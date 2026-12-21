@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-12-09T12:11:38.560Z",
+  "concurrent_sessions": 6,
+  "requests_per_session": 10,
+  "verified_reads": 60,
+  "failed_sessions": 0,
+  "elapsed_ms": 1405,
+  "workspace_latency_ms": {
+    "p50": 98,
+    "p95": 139,
+    "max": 149
+  }
+}

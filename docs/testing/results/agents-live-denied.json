@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-13T14:46:57.765Z",
+  "organization": "fc770c35-ad5c-4f34-b376-1f0962276782",
+  "accounts": {
+    "codex": {
+      "state": "AUTHENTICATED",
+      "version": "0.175.0",
+      "features": [
+        "F-015",
+        "F-018",
+        "F-019"
+      ],
+      "steps": [
+        "Account health ready. Credential attachment refused."
+      ],
+      "checked_at": "2026-12-13T14:46:57.780Z",
+      "status": "FAIL",
+      "failed_at": "codex interpretation",
+      "mission": "14a2653f-cd44-4167-aabc-ef8b2cc6224b"
+    },
+    "claude": {
+      "state": "AUTHENTICATED",
+      "version": "2.1.341",
+      "features": [
+        "F-016"
+      ],
+      "steps": [
+        "Account health ready. Credential attachment refused."
+      ],
+      "checked_at": "2026-12-13T14:46:57.883Z",
+      "status": "FAIL",
+      "failed_at": "claude interpretation",
+      "mission": "14a2653f-cd44-4167-aabc-ef8b2cc6224b"
+    }
+  },
+  "status": "FAIL"
+}

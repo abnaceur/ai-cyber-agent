@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-13T19:27:15.950327+00:00",
+  "status": "PASS",
+  "scope": "Replayed the encrypted disposable acceptance bundle on fresh isolated volumes. Compared an overlapping insert against a second database snapshot.",
+  "audit_events": 1766,
+  "audit_heads_matched": true,
+  "checked_objects": 60,
+  "restored_objects": 60,
+  "unreadable_credentials": 0,
+  "concurrent_insert_excluded_from_dump_and_manifest": true,
+  "old_manifest_supported": true
+}

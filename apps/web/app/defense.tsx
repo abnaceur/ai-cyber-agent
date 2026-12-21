@@ -1,0 +1,21 @@
+'use client';
+import {useState} from 'react';
+import {useQuery} from '@tanstack/react-query';
+import {api,date,Page,Row} from './client';
+import {Form} from './ui';
+export function DefenseForm({page,d,finish}:{page:Page,d:Row,finish:()=>void}){
+ const scenario=useQuery({queryKey:['scenario'],queryFn:()=>api('laboratory/scenario'),enabled:page==='Laboratory'});
+ const [observed,setObserved]=useState<string[]>([]);const [riskFinding,setRiskFinding]=useState<string>();const send=async(path:string,v:unknown)=>{await api(path,v);finish()};
+ if(page==='Laboratory')return scenario.data?<><p>{scenario.data.description}</p><table><thead><tr><th>Time</th><th>Event</th><th>Detected</th></tr></thead><tbody>{scenario.data.events.map((e:Row)=><tr key={e.id}><td>+{e.offsetSeconds}s</td><td>{e.type}</td><td><input className="checkbox" type="checkbox" aria-label={'Detection for '+e.type} checked={observed.includes(e.id)} onChange={ev=>setObserved(ev.target.checked?[...observed,e.id]:observed.filter(id=>id!==e.id))}/></td></tr>)}</tbody></table><Form fields={[]} action="Evaluate coverage" submit={()=>send('laboratory/evaluations',{observed})}/></>:<p>Loading scenario…</p>;
+ if(page==='Alert inbox')return <Form fields={[{key:'title',label:'Alert title'},{key:'source',label:'Telemetry source'},{key:'event_id',label:'Source event ID'},{key:'asset_id',label:'Observed asset',options:d.assets.map((a:Row)=>[a.id,a.name])},{key:'severity',label:'Severity',options:['LOW','MEDIUM','HIGH','CRITICAL'].map(s=>[s,s])},{key:'observed_at',label:'Observed at (UTC)',type:'datetime-local'}]} submit={v=>send('alerts',{...v,observed_at:new Date(v.observed_at+'Z').toISOString()})} action="Record alert"/>;
+ if(page==='Knowledge')return <Form fields={[{key:'title',label:'Document title'},{key:'source_url',label:'Original source URL',type:'url'},{key:'source_version',label:'Source version'},{key:'published_at',label:'Publication date',type:'date'},{key:'license',label:'Reuse rights',options:[['original','Organization authored'],['public-domain','Public domain'],['permitted-excerpt','Authorized excerpt']]},{key:'body',label:'Approved reference text',type:'textarea'}]} submit={v=>send('knowledge',{...v,published_at:new Date(v.published_at).toISOString()})} action="Ingest reference"/>;
+ if(page==='Risk register'){
+  const eligible=d.findings.filter((f:Row)=>['CONFIRMED','REMEDIATION_IN_PROGRESS'].includes(f.state));
+  const chosen=riskFinding&&eligible.some((f:Row)=>f.id===riskFinding)?riskFinding:eligible[0]?.id;
+  // Re-assessment starts from the recorded values, so changing one input never silently resets the others.
+  const current=d.risks?.find((r:Row)=>r.finding_id===chosen);
+  return <><label className="form">Reviewed finding<select value={chosen??''} onChange={e=>setRiskFinding(e.target.value)} required>{!eligible.length&&<option value="">No eligible records</option>}{eligible.map((f:Row)=><option key={f.id} value={f.id}>{f.title}</option>)}</select></label>
+  {current&&<p role="status">This finding already has a risk owned by {current.owner_email}. Saving changes it and requires a justification.</p>}
+  <Form key={chosen} fields={[...['impact','likelihood'].map(k=>({key:k,label:k==='impact'?'Business impact (1–5)':'Likelihood (1–5)',options:['1','2','3','4','5'].map(n=>[n,n] as [string,string]),value:current?String(current[k]):undefined})),{key:'treatment',label:'Risk treatment',options:[['MITIGATE','Mitigate'],['ACCEPT','Accept with expiry']],value:current?.treatment},{key:'expiry',label:'Review date',type:'date',value:new Date(Date.now()+30*86400000).toISOString().slice(0,10),help:'Used for accepted risks, within one year.'},{key:'owner',label:'Risk owner email',optional:true,help:'A member of this organization. Leave empty to keep the current owner, or to own a new risk yourself.'},{key:'reason',label:'Justification',type:'textarea',optional:true,help:'Required to accept a risk or to change a recorded one.'}]} submit={v=>send('risks',{finding_id:chosen,impact:Number(v.impact),likelihood:Number(v.likelihood),treatment:v.treatment,accept_until:v.treatment==='ACCEPT'?new Date(v.expiry+'T23:59:59Z').toISOString():null,...(v.owner?{owner:v.owner}:{}),...(v.reason?{reason:v.reason}:{})})} action="Save risk assessment"/>;</>}
+ return null
+}

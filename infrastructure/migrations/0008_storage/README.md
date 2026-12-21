@@ -1,0 +1,1 @@
+Existing evidence is archived to S3 and verified on its first authorized read. Fresh missions archive artifacts inside the fenced publication workflow. Local backups include original snapshot bytes. Restoring into a new deployment requires rehydrating artifact keys in S3 before exposing the restored database.

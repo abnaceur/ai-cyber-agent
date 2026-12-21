@@ -1,0 +1,73 @@
+{
+  "numTotalTestSuites": 1,
+  "numPassedTestSuites": 1,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 3,
+  "numPassedTests": 3,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797177193054,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "reads the workspace using the same-origin session and bypasses cached responses",
+          "status": "passed",
+          "title": "reads the workspace using the same-origin session and bypasses cached responses",
+          "duration": 36.21634799999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "posts only the supplied request body and surfaces a server denial",
+          "status": "passed",
+          "title": "posts only the supplied request body and surfaces a server denial",
+          "duration": 2.697490999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "maps each navigable page to a data collection or a dedicated view",
+          "status": "passed",
+          "title": "maps each navigable page to a data collection or a dedicated view",
+          "duration": 1.0040209999999945,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797177193245,
+      "endTime": 1797177193285.004,
+      "status": "passed",
+      "message": "",
+      "name": "tests/toolchain/client.vitest.ts"
+    }
+  ]
+}

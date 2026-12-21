@@ -1,0 +1,12 @@
+#!/bin/sh
+# Operator sign-in for one organization. Runs the unmodified Claude Code login in this terminal, so the
+# account sign-in completes through Anthropic's own flow and nothing passes through the platform.
+set -eu
+org="${1:-}"
+if ! printf '%s' "$org" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then
+  echo "Usage: agent-login <organization id>" >&2; exit 2
+fi
+dir="/var/lib/aegis-agents/$org"
+mkdir -p "$dir"; chmod 700 "$dir"
+exec env -i PATH="$PATH" HOME="$dir" CLAUDE_CONFIG_DIR="$dir" TERM="${TERM:-xterm}" DISABLE_AUTOUPDATER=1 \
+  /srv/node_modules/.bin/claude auth login

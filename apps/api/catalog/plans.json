@@ -1,0 +1,14 @@
+{
+ "version": "2026.12",
+ "currency": "USD",
+ "plans": [
+  {"id": "self-hosted", "name": "Self-hosted", "description": "No quotas. For installations operated by their owner.", "monthly_cents": 0, "overage_mission_cents": 0,
+   "quotas": {"assets": null, "missions_per_month": null, "agents": null, "telemetry_sources": null, "retention_days_max": null}},
+  {"id": "starter", "name": "Starter", "description": "A small team evaluating the platform.", "monthly_cents": 9900, "overage_mission_cents": 0,
+   "quotas": {"assets": 3, "missions_per_month": 10, "agents": 2, "telemetry_sources": 1, "retention_days_max": 90}},
+  {"id": "team", "name": "Team", "description": "A security team with continuous assessments.", "monthly_cents": 49900, "overage_mission_cents": 250, "included_missions": 200,
+   "quotas": {"assets": 50, "missions_per_month": 400, "agents": 10, "telemetry_sources": 20, "retention_days_max": 365}},
+  {"id": "enterprise", "name": "Enterprise", "description": "Large estates with long retention.", "monthly_cents": 249900, "overage_mission_cents": 150, "included_missions": 2000,
+   "quotas": {"assets": 1000, "missions_per_month": 5000, "agents": 100, "telemetry_sources": 500, "retention_days_max": 3650}}
+ ]
+}

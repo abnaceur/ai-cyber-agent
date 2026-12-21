@@ -1,0 +1,6 @@
+{
+  "SOC-001": {
+    "status": "PASS",
+    "note": "A registered sensor posted telemetry with its own bearer and no browser origin; MEDIUM-and-above events became alerts carrying the source identity and bound asset; a replay was idempotent, a reused event ID with different content was refused, stale events were rejected, and rotation retired the old bearer. A reviewer opened a case from the critical alert, linked the related alert and dismissed noise with a reason; assignment was limited to members who can review; containment and a resolution with summary closed the case and both alerts, the timeline attributed every decision, and the assignment raised a notification. A source that missed two intervals turned SILENT with a monitoring event and notification, and resumed on its next event; a corrected snapshot produced one drift record per changed rule (and none for the unchanged rule), both evidence records and both snapshot digests. Agent activity listed every mission and task transition recorded by the database, execution durations and attempts, the cancelled mission and the attributed pause, unchanged after the control plane restarted. Another organization could not see the activity, telemetry, case or monitoring records, and a revoked source could not report."
+  }
+}

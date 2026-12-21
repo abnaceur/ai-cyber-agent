@@ -1,0 +1,14 @@
+openapi: 3.0.3
+info: {title: Synthetic orders API, version: "2"}
+servers: [{url: "https://orders.example.test"}]
+security: [{bearer: []}]
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+paths:
+  /orders:
+    get:
+      responses: {"200": {description: ok}, "401": {description: unauthenticated}}
+  /health:
+    get:
+      responses: {"200": {description: ok}, "401": {description: unauthenticated}}

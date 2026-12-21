@@ -1,0 +1,15 @@
+{
+  "scenario": "VLLM-001",
+  "status": "PASS",
+  "endpoint": "lab-vllm",
+  "model": "qwen2.5-0.5b-instruct",
+  "steps": [
+    "The operator-declared vLLM endpoint appears as local and lists its served model qwen2.5-0.5b-instruct through /v1/models.",
+    "A live vLLM model returned schema-valid json_schema output in 519 ms, so the provider is READY.",
+    "Attaching a credential to the vLLM provider was refused; it stays credential-free.",
+    "A model the server does not serve failed closed as DEGRADED.",
+    "With the vLLM server stopped, the health test reported DEGRADED instead of failing open.",
+    "After the server restarted, the same provider recovered to READY without reconfiguration.",
+    "The vLLM providers were disabled and removed through the same workflow as Ollama."
+  ]
+}

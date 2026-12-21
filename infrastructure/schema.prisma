@@ -1,0 +1,14 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+}
+model Organization {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String
+  stopped Boolean @default(false)
+  stopGeneration BigInt @default(0) @map("stop_generation")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  @@map("organization")
+}

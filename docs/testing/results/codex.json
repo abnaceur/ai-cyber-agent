@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-14T11:34:16.424Z",
+  "genuineChallengeReturned": true,
+  "accountAuthenticated": false,
+  "installedVersion": "0.175.0",
+  "state": "AUTHENTICATION_REQUIRED",
+  "deviceState": "AUTHENTICATION_PENDING",
+  "disconnected": "DISCONNECTED",
+  "status": "PASS"
+}

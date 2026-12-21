@@ -1,0 +1,6 @@
+{
+  "PLANS-001": {
+    "status": "PASS",
+    "note": "A new organization showed only the organization step done; the wizard created a laboratory-fixture asset, a one-day grant and a mission awaiting approval, refused a duplicate example, and after approval the mission completed with evidence and the asset, grant, mission and evidence steps were done. Command-center counts matched the workspace lists they link to; posture was 1 of 3 latest control results (33%), with the method stated and today's trend point equal to the score and earlier days empty. An installation operator assigned plans and organization administrators could not; the Starter plan admitted exactly 3 assets, 2 agents, 1 telemetry source, 10 monthly missions (direct or templated) and 90-day retention, rejecting each excess with the same 409 message; 8 concurrent asset requests produced exactly 3 assets and 5 identical rejections; moving to the self-hosted plan lifted the quota. Billing refused open and malformed periods; the 2026-11 run priced the Starter plan with 4 recorded missions at 99.00 USD, and five concurrent reruns plus a rerun after a plan change returned the same invoice and digest; the database refused updates and deletes, the CSV export totalled the lines, members without billing permission were refused and another tenant could not read it."
+  }
+}

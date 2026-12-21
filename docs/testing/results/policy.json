@@ -1,0 +1,122 @@
+[
+  {
+    "location": {
+      "file": "/tests/assessment_test.rego",
+      "row": 13,
+      "col": 1
+    },
+    "package": "data.aegis.execution_test",
+    "name": "test_incomplete_denied",
+    "duration": 1453405
+  },
+  {
+    "location": {
+      "file": "/tests/management_test.rego",
+      "row": 17,
+      "col": 1
+    },
+    "package": "data.aegis.management_test",
+    "name": "test_health_readable_and_unknown_paths_denied",
+    "duration": 1831593
+  },
+  {
+    "location": {
+      "file": "/tests/management_test.rego",
+      "row": 12,
+      "col": 1
+    },
+    "package": "data.aegis.management_test",
+    "name": "test_policy_management_is_private",
+    "duration": 1785357
+  },
+  {
+    "location": {
+      "file": "/tests/management_test.rego",
+      "row": 5,
+      "col": 1
+    },
+    "package": "data.aegis.management_test",
+    "name": "test_only_named_decisions_are_available",
+    "duration": 2310998
+  },
+  {
+    "location": {
+      "file": "/tests/assessment_test.rego",
+      "row": 6,
+      "col": 1
+    },
+    "package": "data.aegis.execution_test",
+    "name": "test_authorized",
+    "duration": 2149403
+  },
+  {
+    "location": {
+      "file": "/tests/assessment_test.rego",
+      "row": 29,
+      "col": 1
+    },
+    "package": "data.aegis.execution_test",
+    "name": "test_review_capability_and_locality",
+    "duration": 3660397
+  },
+  {
+    "location": {
+      "file": "/tests/assessment_test.rego",
+      "row": 20,
+      "col": 1
+    },
+    "package": "data.aegis.execution_test",
+    "name": "test_separation_of_duties",
+    "duration": 4161321
+  },
+  {
+    "location": {
+      "file": "/tests/laboratory_test.rego",
+      "row": 7,
+      "col": 1
+    },
+    "package": "data.aegis.laboratory_test",
+    "name": "test_local_fixture_only",
+    "duration": 4013594
+  },
+  {
+    "location": {
+      "file": "/tests/assessment_test.rego",
+      "row": 14,
+      "col": 1
+    },
+    "package": "data.aegis.execution_test",
+    "name": "test_local_review",
+    "duration": 4349391
+  },
+  {
+    "location": {
+      "file": "/tests/assessment_test.rego",
+      "row": 7,
+      "col": 1
+    },
+    "package": "data.aegis.execution_test",
+    "name": "test_no_bypass",
+    "duration": 4388737
+  },
+  {
+    "location": {
+      "file": "/tests/laboratory_test.rego",
+      "row": 16,
+      "col": 1
+    },
+    "package": "data.aegis.laboratory_test",
+    "name": "test_reject_substituted_or_revoked_runs",
+    "duration": 4708855
+  },
+  {
+    "location": {
+      "file": "/tests/assessment_test.rego",
+      "row": 37,
+      "col": 1
+    },
+    "package": "data.aegis.execution_test",
+    "name": "test_agent_account_route",
+    "duration": 5308122
+  }
+]

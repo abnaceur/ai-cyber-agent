@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-14T10:40:56.648Z",
+  "viewports": [
+    "1366×768",
+    "1024×768",
+    "768×1024",
+    "390×844",
+    "320×568"
+  ],
+  "account_panels": [
+    "codex",
+    "claude"
+  ],
+  "interpretations": 2,
+  "status": "PASS",
+  "role": "SUPER_ADMIN",
+  "permissions": 19,
+  "private_html": true,
+  "visible_permissions": 19,
+  "settings_after_scroll": true,
+  "skip_link_preserved_route": true,
+  "audit_verified": true
+}

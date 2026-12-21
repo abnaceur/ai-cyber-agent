@@ -1,0 +1,6 @@
+{
+  "RECOVERY-001": {
+    "status": "PASS",
+    "note": "A working installation held a completed assessment with archived evidence, a second member, a vault-stored provider credential and a verified audit chain. The bundle was encrypted and never contained the credential in clear. A populated target, a modified bundle and a wrong key were refused before any change, and the configuration excluded vault unseal and root material. All volumes were deleted; a fresh installation started empty with a newly initialized credential store. A restore interrupted after the database was replaced left a fresh, empty installation and restarted the services. The separate host workspace retained its membership, both restricted Linux snapshots and their exact digests without acquiring grants or assessments. The bundle restored the database, rebuilt every evidence object and re-imported the provider credential into the new store. Both members signed in, evidence matched its digest, the audit chain verified with identical chain heads, and a second restore was refused."
+  }
+}

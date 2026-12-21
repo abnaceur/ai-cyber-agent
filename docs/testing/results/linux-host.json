@@ -1,0 +1,50 @@
+{
+  "installation_check": "2026-12-13T19:08:17.619737+00:00",
+  "scope": "Installed Linux workspace. Aggregate checks only. All authorizations and evaluations used for testing were confined to a separate synthetic installation.",
+  "browser": {
+    "status": "PASS",
+    "verified_at": "2026-12-13T19:07:42.345Z",
+    "workspace_switch": true,
+    "verified_digests": 2,
+    "restricted_assets": 2,
+    "host_scopes": [
+      "linux-system",
+      "linux-network"
+    ],
+    "local_snapshot_reviewers": 1,
+    "providers": 0,
+    "ownership_requests": 0,
+    "grants": 0,
+    "missions": 0,
+    "schedules": 0,
+    "desktop": true,
+    "mobile": true,
+    "mobile_workspace_switch": true,
+    "mobile_revision_forms": true,
+    "tenant_separation": true,
+    "audit_verified": true
+  },
+  "inventory": {
+    "workspace_admin_confirmed": true,
+    "membership_audited": true,
+    "original_admin_unchanged": true,
+    "asset_registration_audited": true,
+    "host_records": 2,
+    "asset_kinds": [
+      "linux-network",
+      "linux-system"
+    ],
+    "original_host_records": 0,
+    "restricted_count": 2,
+    "saved_revisions": 2,
+    "fixture_revisions": 0,
+    "local_only_reviewers": 1,
+    "providers": 0,
+    "ownership_requests": 0,
+    "grants": 0,
+    "missions": 0,
+    "schedules": 0,
+    "evidence_count": 0
+  },
+  "runtime_matches_source": true
+}

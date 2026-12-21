@@ -1,0 +1,14 @@
+{
+  "id": "endpoint-intrusion-v1",
+  "name": "Endpoint intrusion detection coverage",
+  "datasetVersion": "1.0.0",
+  "description": "Scripted synthetic endpoint telemetry for a staged intrusion on a laboratory workstation. Addresses are documentation ranges; no event describes a real system.",
+  "events": [
+    {"id":"e-01","offsetSeconds":0,"type":"process.office_start","kind":"process","summary":"Office application started by the workstation user","expectedAlert":false},
+    {"id":"e-02","offsetSeconds":20,"type":"process.encoded_command","kind":"process","summary":"Shell launched with an encoded command line","technique":"T1059.001","expectedAlert":true},
+    {"id":"e-03","offsetSeconds":45,"type":"network.beacon","kind":"network","summary":"Periodic outbound connection to 198.51.100.23 on port 4444","technique":"T1071","observables":[{"type":"ipv4","value":"198.51.100.23"}],"expectedAlert":true},
+    {"id":"e-04","offsetSeconds":90,"type":"file.mass_rename","kind":"file","summary":"Hundreds of documents renamed with a new extension","technique":"T1486","expectedAlert":true},
+    {"id":"e-05","offsetSeconds":120,"type":"authentication.success","kind":"authentication","summary":"Interactive login for the backup operator","expectedAlert":false},
+    {"id":"e-06","offsetSeconds":150,"type":"process.scheduled_task","kind":"process","summary":"Scheduled maintenance task created by an administrator","expectedAlert":false}
+  ]
+}

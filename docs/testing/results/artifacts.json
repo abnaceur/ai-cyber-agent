@@ -1,0 +1,6 @@
+{
+  "ARTIFACT-001": {
+    "status": "PASS",
+    "note": "All 12 artifact types were stored verbatim with verified digests, reviewed in the isolated runtime and produced exactly the expected failing controls, findings and a derivation record. Source excerpts omitted the credential value; dependency and file triage cited the synthetic intelligence dataset. A corrected revision of each artifact type passed every control, and each earlier finding moved to ready for verification. A malformed manifest and one carrying a Python YAML tag failed closed after bounded retries with no evidence, and the tag was not executed. Oversized artifacts were rejected at ingress. A compliance report for a source review covered the snapshot baseline and the source controls only. Ownership evidence was bound to one revision. Grants without it, self-review, unchecked DNS approval, over-long validity and grants outlasting the evidence were refused; DNS checks reported missing resolvers; a lapsed verification blocked approval, revocation cancelled pending work, and another organization could not read or revoke it."
+  }
+}

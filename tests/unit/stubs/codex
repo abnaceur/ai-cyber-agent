@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+// Local deterministic protocol fixture. Tests can signal success only for an active challenge.
+import {appendFileSync,existsSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {createInterface} from 'node:readline';
+const a=process.argv.slice(2);const dir=process.env.CODEX_HOME;
+if(a[0]==='--version'){console.log('codex-cli 0.175.0');process.exit(0)}
+const log=o=>appendFileSync(dir+'/calls.jsonl',JSON.stringify(o)+'\n');
+const file=name=>dir+'/'+name,flag=name=>existsSync(file(name));
+const auth=()=>flag('auth.json')?JSON.parse(readFileSync(file('auth.json'),'utf8')):null;
+log({args:a,env:Object.keys(process.env),cwd:process.cwd()});
+if(a[0]==='app-server'){
+ let pending=false;
+ const reply=message=>process.stdout.write(JSON.stringify(message)+'\n');
+ const input=createInterface({input:process.stdin});
+ input.on('line',line=>{
+  const m=JSON.parse(line);if(m.id===undefined||!m.method)return;
+  log({method:m.method});
+  let result={};
+  if(m.method==='account/read'){
+   if(pending&&flag('approve')){
+    pending=false;rmSync(file('approve'));writeFileSync(file('auth.json'),'{}');
+    reply({method:'account/login/completed',params:{loginId:'fixture',success:true}});
+   }
+   result={account:auth()?{type:auth().type??'chatgpt',email:'private@fixture.invalid'}:null};
+  }else if(m.method==='account/login/start'){
+   pending=true;
+   result={type:'chatgptDeviceCode',loginId:'fixture',userCode:'DEMO-CODE',verificationUrl:flag('invalid-url')?'https://auth.openai.com@fixture.invalid/fake':'https://auth.openai.com/codex/device'};
+  }else if(m.method==='account/login/cancel'){
+   pending=false;result={status:'canceled'};
+  }else if(m.method==='account/logout'&&!flag('logout-error'))rmSync(file('auth.json'),{force:true});
+  reply({id:m.id,result});
+ });
+}
+if(a[0]==='exec'){
+ const schema=JSON.parse(readFileSync(a[a.indexOf('--output-schema')+1],'utf8'));
+ let input='';process.stdin.on('data',d=>input+=d).on('end',()=>{
+  log({stdin:input,schema});
+  if(flag('slow')){writeFileSync(file('pid'),String(process.pid));setTimeout(()=>{},60000);return}
+  const complete=()=>{
+   console.log(JSON.stringify({type:'turn.completed',usage:{input_tokens:80,cached_input_tokens:0,output_tokens:7}}));
+   writeFileSync(a[a.indexOf('-o')+1],JSON.stringify({next_step:'review_passes',...(flag('invalid-output')?{permission:'invalid'}:{})}));
+  };
+  if(!flag('held'))return complete();
+  writeFileSync(file('pid'),String(process.pid));
+  const timeout=setTimeout(()=>process.exit(1),30000);
+  const wait=setInterval(()=>{if(!flag('held')){clearInterval(wait);clearTimeout(timeout);complete()}},75);
+ });
+}

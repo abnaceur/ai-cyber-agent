@@ -1,0 +1,12 @@
+{
+  "Leadership": ["Security Director", "Mission Coordinator", "Virtual CISO"],
+  "White hat": ["Security Auditor", "Application Security Reviewer", "API Security Reviewer"],
+  "Red team": ["Authorized Assessment Reviewer", "Adversary Simulation Analyst"],
+  "Blue team": ["SOC Analyst", "Threat Hunter", "Incident Response Analyst"],
+  "Purple team": ["Detection Coverage Analyst", "Security Control Validator"],
+  "Engineering": ["Secure Code Reviewer", "Cloud Security Engineer", "Infrastructure Auditor"],
+  "Research": ["Vulnerability Research Analyst", "Cryptography Reviewer", "AI Security Analyst"],
+  "Forensics": ["Digital Evidence Analyst", "Log Investigation Analyst"],
+  "Governance": ["Compliance Auditor", "Risk Analyst"],
+  "Quality assurance": ["Evidence Validator", "Findings Reviewer", "Report Reviewer"]
+}
