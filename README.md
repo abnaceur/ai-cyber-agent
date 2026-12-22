@@ -1,22 +1,22 @@
 # Aegis Node
 
-A review desk for security teams working with approved configuration snapshots.
+A self-hosted workspace for reviewing approved configuration snapshots. A reviewer can trace a decision from a specific file revision to the evidence behind it and the person who signed it off.
 
 <p align="center">
   <img src="docs/portfolio/aegis.webp" width="552" alt="A padlock on a blue shield standing inside concentric light rings.">
 </p>
 
-A reviewer needs to explain which configuration was approved, what evidence supported a finding and who resolved it. The review record brings these decisions together.
+[Install locally](#fresh-installation) · [Try the laboratory](#open-the-installed-laboratory) · [Review workflow](#assessment-workflow) · [Security model](docs/security/threat-model.md)
 
-The product centers on defensive review of supplied configuration snapshots. A human operator retains responsibility for approval, remediation tracking and reporting.
+## Follow one review
 
-`TypeScript` · `Node.js` · `PostgreSQL` · `Docker`
+| Stage | What the team can check |
+| --- | --- |
+| Authorization | The customer approved a specific snapshot and a period of access. |
+| Review | Findings point back to evidence in the supplied snapshot. |
+| Decision | An operator can inspect the finding, assign follow-up and record the outcome. |
 
-[Project records](#project-records) · [Assessment workflow](#assessment-workflow)
-
-## Project notes
-
-Self-hosted defensive security operations for supplied configuration snapshots. An operator registers assets, obtains revision-specific authorization, assigns a review agent, approves a mission, inspects evidence, tracks remediation and publishes a report. Local model interpretations and human finding reviews are recorded separately.
+The laboratory includes training data so you can explore the review process without connecting a live environment. Start with Docker Compose and Make on a local development host. Use the [installation guide](docs/deployment/installation.md) to check requirements and the [delivery report](docs/delivery/final-report.md) for remaining verification work.
 
 ## Open the installed laboratory
 
